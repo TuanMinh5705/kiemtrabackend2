@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Thêm nhân viên</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container mt-4">
+<h2>Thêm nhân viên</h2>
+<form th:action="@{/employees/add}" th:object="${employee}" method="post">
+    <div class="mb-3">
+        <label>Mã NV</label>
+        <input type="text" th:field="*{empCode}" class="form-control"/>
+    </div>
+    <div class="mb-3">
+        <label>Tên</label>
+        <input type="text" th:field="*{name}" class="form-control"/>
+    </div>
+    <div class="mb-3">
+        <label>Tuổi</label>
+        <input type="number" th:field="*{age}" class="form-control"/>
+    </div>
+    <div class="mb-3">
+        <label>Lương</label>
+        <input type="number" th:field="*{salary}" step="0.1" class="form-control"/>
+    </div>
+    <div class="mb-3">
+        <label>Phòng ban</label>
+        <input type="text" th:field="*{department}" class="form-control"/>
+    </div>
+    <button type="submit" class="btn btn-success">Lưu</button>
+    <a href="/employees" class="btn btn-secondary">Hủy</a>
+</form>
+</body>
+</html>
